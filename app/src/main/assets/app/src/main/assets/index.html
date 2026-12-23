@@ -1,1 +1,130 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMAGE MERGER PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;padding:18px}
+h1{text-align:center;color:#ff3030;font-size:27px}
+.sub{text-align:center;color:#aaa;margin-bottom:25px}
+.panel{background:#171717;padding:16px;border-radius:14px;margin-bottom:15px}
+label{display:block;margin:12px 0 7px}
+input,button{width:100%;padding:12px;border-radius:9px}
+input{background:#252525;color:white;border:1px solid #444}
+button{background:#e32636;color:white;border:0;font-weight:bold;font-size:16px;margin-top:12px}
+button:disabled{opacity:.5}
+canvas{width:100%;height:auto;margin-top:15px;border-radius:8px;background:#222}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<h1>IMAGE MERGER PRO</h1>
+<div class="sub">Professional Vertical Image Merger</div>
+
+<div class="panel">
+<label>اختر الصور الأربع بالترتيب</label>
+<input type="file" id="photos" accept="image/*" multiple>
+<small>اختر 4 صور من المعرض.</small>
+
+<label>سمك الإطار الأحمر</label>
+<input type="range" id="border" min="0" max="30" value="6">
+
+<label>جودة الصورة JPG: <span id="qualityText">90%</span></label>
+<input type="range" id="quality" min="10" max="100" value="90">
+
+<button id="preview">إنشاء المعاينة</button>
+<button id="save">حفظ الصورة JPG</button>
+</div>
+
+<div class="panel">
+<strong>PREVIEW</strong>
+<canvas id="canvas"></canvas>
+</div>
+
+<script>
+const photos=document.getElementById('photos');
+const border=document.getElementById('border');
+const quality=document.getElementById('quality');
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const preview=document.getElementById('preview');
+const save=document.getElementById('save');
+
+quality.oninput=()=>{
+ document.getElementById('qualityText').textContent=quality.value+'%';
+};
+
+let ready=false;
+
+async function createImage(){
+ const files=Array.from(photos.files);
+ if(files.length!==4){
+  alert('من فضلك اختر 4 صور بالضبط');
+  return false;
+ }
+
+ const images=[];
+ for(const file of files){
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.src=url;
+  await img.decode();
+  images.push(img);
+ }
+
+ const width=Math.max(...images.map(img=>img.naturalWidth));
+ const gap=Number(border.value);
+ const heights=images.map(img=>Math.round(img.naturalHeight*width/img.naturalWidth));
+ const height=heights.reduce((a,b)=>a+b,0)+gap*5;
+
+ canvas.width=width+gap*2;
+ canvas.height=height;
+ ctx.fillStyle='#ff2020';
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ let y=gap;
+ images.forEach((img,i)=>{
+  ctx.drawImage(img,gap,y,width,heights[i]);
+  y+=heights[i]+gap;
+ });
+
+ images.forEach(img=>URL.revokeObjectURL(img.src));
+ ready=true;
+ return true;
+}
+
+preview.onclick=async()=>{
+ preview.disabled=true;
+ try{
+  ready=await createImage();
+ }catch(e){
+  alert('تعذر تحميل إحدى الصور');
+ }finally{
+  preview.disabled=false;
+ }
+};
+
+save.onclick=()=>{
+ if(!ready){
+  alert('أنشئ المعاينة أولاً');
+  return;
+ }
+ canvas.toBlob(blob=>{
+  if(!blob){
+   alert('تعذر حفظ الصورة');
+   return;
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='IMAGE-MERGER-PRO.jpg';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ },'image/jpeg',Number(quality.value)/100);
+};
+</script>
+</body>
+</html>

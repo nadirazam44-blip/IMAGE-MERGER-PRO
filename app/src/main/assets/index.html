@@ -1,295 +1,190 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
 <title>IMAGE MERGER PRO</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#090b10;
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+  padding:22px 14px;
+  text-align:center;
+  background:#11151e;
+  border-bottom:2px solid #e52b36;
 }
-
-.container {
-  max-width: 500px;
-  margin: auto;
+header h1{
+  margin:0;
+  font-size:23px;
+  letter-spacing:1px;
 }
-
-h1 {
-  text-align: center;
-  color: #ff3030;
-  font-size: 27px;
-  margin-bottom: 8px;
+header p{
+  color:#aaa;
+  font-size:12px;
+  margin:7px 0 0;
 }
-
-.subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 25px;
+main{
+  max-width:650px;
+  margin:auto;
+  padding:14px;
 }
-
-.section {
-  background: #151515;
-  border: 1px solid #292929;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 15px;
+.panel{
+  background:#141923;
+  border:1px solid #292f3b;
+  border-radius:13px;
+  padding:15px;
+  margin-bottom:14px;
 }
-
-label {
-  display: block;
-  margin-bottom: 12px;
-  font-weight: bold;
+h3{
+  margin:0 0 13px;
+  color:#ff4652;
+  font-size:15px;
 }
-
-input[type="file"] {
-  width: 100%;
-  color: #ddd;
-  font-size: 13px;
+label{
+  display:block;
+  margin:12px 0 7px;
+  color:#ddd;
+  font-size:13px;
 }
-
-input[type="range"] {
-  width: 100%;
-  accent-color: #ff3030;
+input,select,button{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #343b49;
+  background:#0d1119;
+  color:white;
+  font-size:14px;
 }
-
-.value {
-  color: #ff4444;
-  font-weight: bold;
+input[type=color]{
+  height:45px;
+  padding:4px;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #ff3030;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 10px;
-  cursor: pointer;
+input[type=range]{
+  padding:0;
+  accent-color:#ed3542;
 }
-
-button:disabled {
-  background: #555;
+button{
+  border:0;
+  background:#e52b36;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
 }
-
-#preview {
-  width: 100%;
-  display: block;
-  margin-top: 15px;
-  border-radius: 8px;
-  background: #222;
+button.secondary{
+  background:#252d3b;
 }
-
-.status {
-  text-align: center;
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 12px;
+button:active{opacity:.8}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
 }
-
-.footer {
-  text-align: center;
-  color: #666;
-  font-size: 12px;
-  margin-top: 25px;
+.preview{
+  width:100%;
+  min-height:150px;
+  background:#080a0e;
+  border:1px dashed #424b5b;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
 }
+canvas{
+  display:block;
+  max-width:100%;
+  height:auto;
+}
+.small{
+  color:#929baa;
+  font-size:11px;
+  line-height:1.7;
+}
+#photoList{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:10px;
+}
+.thumb{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:7px;
+  border:1px solid #444;
+}
+.hidden{display:none}
 </style>
 </head>
 
 <body>
-<div class="container">
+<header>
+  <h1>IMAGE MERGER PRO</h1>
+  <p>PROFESSIONAL PHOTO EDITOR</p>
+</header>
 
-<h1>IMAGE MERGER PRO</h1>
-<p class="subtitle">Professional Image Merger</p>
+<main>
 
-<div class="section">
-  <label>اختر 4 صور</label>
-  <input type="file" id="photos" accept="image/*" multiple>
-  <p class="status" id="photoStatus">لم يتم اختيار الصور</p>
-</div>
+<section class="panel">
+  <h3>اختيار وضع التصميم</h3>
+  <select id="mode">
+    <option value="classic">CLASSIC - أربع صور عمودية</option>
+    <option value="gaming">GAMING - كولاج احترافي</option>
+    <option value="free">FREE - ترتيب حر</option>
+    <option value="player">PLAYER CARD - بطاقة لاعب</option>
+  </select>
 
-<div class="section">
-  <label>
-    سمك الفاصل الأحمر:
-    <span class="value" id="borderValue">10</span> px
-  </label>
-  <input type="range" id="borderSize" min="0" max="50" value="10">
-</div>
+  <label>عدد الصور</label>
+  <select id="photoCount">
+    <option value="4">4 صور</option>
+    <option value="7">7 صور</option>
+    <option value="8">8 صور</option>
+  </select>
 
-<div class="section">
-  <label>
-    جودة الصورة:
-    <span class="value" id="qualityValue">90</span>%
-  </label>
-  <input type="range" id="quality" min="10" max="100" value="90">
-</div>
+  <label>اختيار الصور</label>
+  <input id="images" type="file" accept="image/*" multiple>
 
-<button id="create">إنشاء المعاينة</button>
+  <div id="photoList"></div>
+  <p class="small">اختار الصور من جهازك. بعض الأوضاع تحتاج 4 أو 7 أو 8 صور حسب اختيارك.</p>
+</section>
 
-<div class="section">
-  <label>معاينة الصورة</label>
-  <canvas id="preview"></canvas>
-  <button id="save" disabled>حفظ الصورة JPG</button>
-  <p class="status" id="saveStatus"></p>
-</div>
+<section class="panel">
+  <h3>إعدادات الإطار والخلفية</h3>
 
-<p class="footer">IMAGE MERGER PRO © 2026</p>
+  <label>سُمك الفاصل / الإطار</label>
+  <input id="frameSize" type="range" min="0" max="40" value="8">
 
-</div>
+  <label>لون الإطار</label>
+  <input id="frameColor" type="color" value="#e52b36">
 
-<script>
-const photos = document.getElementById('photos');
-const borderSize = document.getElementById('borderSize');
-const borderValue = document.getElementById('borderValue');
-const quality = document.getElementById('quality');
-const qualityValue = document.getElementById('qualityValue');
-const create = document.getElementById('create');
-const save = document.getElementById('save');
-const canvas = document.getElementById('preview');
-const ctx = canvas.getContext('2d');
+  <label>لون الخلفية</label>
+  <input id="bgColor" type="color" value="#090b10">
 
-let images = [];
-let ready = false;
+  <label>جودة الصورة</label>
+  <input id="quality" type="range" min="40" max="100" value="95">
+</section>
 
-borderSize.oninput = () => {
-  borderValue.textContent = borderSize.value;
-};
+<section class="panel">
+  <h3>مقاس التصدير</h3>
+  <select id="exportSize">
+    <option value="1080x1920">TikTok / Story - 1080×1920</option>
+    <option value="1080x1080">Instagram Square - 1080×1080</option>
+    <option value="1920x1080">Landscape - 1920×1080</option>
+    <option value="2160x3840">4K Portrait - 2160×3840</option>
+  </select>
+</section>
 
-quality.oninput = () => {
-  qualityValue.textContent = quality.value;
-};
-
-photos.onchange = async () => {
-  ready = false;
-  save.disabled = true;
-  images = [];
-
-  const files = Array.from(photos.files);
-
-  if (files.length !== 4) {
-    document.getElementById('photoStatus').textContent =
-      'يجب اختيار 4 صور بالضبط';
-    return;
-  }
-
-  try {
-    images = await Promise.all(files.map(file => {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          resolve(img);
-        };
-
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error('تعذر تحميل إحدى الصور'));
-        };
-
-        img.src = url;
-      });
-    }));
-
-    document.getElementById('photoStatus').textContent =
-      'تم اختيار 4 صور بنجاح';
-  } catch (error) {
-    images = [];
-    document.getElementById('photoStatus').textContent =
-      'حدث خطأ أثناء تحميل الصور';
-  }
-};
-
-create.onclick = () => {
-  if (images.length !== 4) {
-    alert('اختر 4 صور أولاً');
-    return;
-  }
-
-  const width = Math.max(...images.map(img => img.width));
-  const gap = Number(borderSize.value);
-
-  const heights = images.map(img =>
-    Math.round(img.height * (width / img.width))
-  );
-
-  const totalHeight =
-    heights.reduce((sum, height) => sum + height, 0) + gap * 3;
-
-  canvas.width = width;
-  canvas.height = totalHeight;
-
-  ctx.fillStyle = '#ff0000';
-  ctx.fillRect(0, 0, width, totalHeight);
-
-  let y = 0;
-
-  images.forEach((img, index) => {
-    const height = heights[index];
-
-    ctx.drawImage(img, 0, y, width, height);
-
-    y += height;
-
-    if (index < 3) {
-      ctx.fillStyle = '#ff0000';
-      ctx.fillRect(0, y, width, gap);
-      y += gap;
-    }
-  });
-
-  ready = true;
-  save.disabled = false;
-
-  document.getElementById('saveStatus').textContent =
-    'المعاينة جاهزة للحفظ';
-};
-
-save.onclick = () => {
-  if (!ready) {
-    alert('أنشئ المعاينة أولاً');
-    return;
-  }
-
-  canvas.toBlob(blob => {
-    if (!blob) {
-      alert('تعذر إنشاء ملف الصورة');
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onloadend = () => {
-      const dataUrl = reader.result;
-      const base64 = dataUrl.split(',')[1];
-
-      if (window.AndroidSaver && base64) {
-        AndroidSaver.saveImage(base64);
-        document.getElementById('saveStatus').textContent =
-          'جاري حفظ الصورة...';
-      } else {
-        alert('ميزة الحفظ غير متاحة. أعد تشغيل التطبيق.');
-      }
-    };
-
-    reader.readAsDataURL(blob);
-
-  }, 'image/jpeg', Number(quality.value) / 100);
-};
-</script>
-
-</body>
-</html>
+<section class="panel">
+  <h3>معاينة التصميم</h3>
+  <div class="preview">
+    <canvas id="canvas" width="1080" height="1920"></canvas>
+  </div>
+  <p class="small">المعاينة بتظهر بعد اختيار الصور.</p>
+</section>

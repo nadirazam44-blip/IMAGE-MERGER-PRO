@@ -1,190 +1,484 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b10">
 <title>IMAGE MERGER PRO</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#090b10;
-  color:#fff;
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:22px 14px;
-  text-align:center;
-  background:#11151e;
-  border-bottom:2px solid #e52b36;
-}
-header h1{
-  margin:0;
-  font-size:23px;
-  letter-spacing:1px;
-}
-header p{
-  color:#aaa;
-  font-size:12px;
-  margin:7px 0 0;
-}
-main{
-  max-width:650px;
-  margin:auto;
-  padding:14px;
-}
-.panel{
-  background:#141923;
-  border:1px solid #292f3b;
-  border-radius:13px;
-  padding:15px;
-  margin-bottom:14px;
-}
-h3{
-  margin:0 0 13px;
-  color:#ff4652;
-  font-size:15px;
-}
-label{
-  display:block;
-  margin:12px 0 7px;
-  color:#ddd;
-  font-size:13px;
-}
-input,select,button{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid #343b49;
-  background:#0d1119;
-  color:white;
-  font-size:14px;
-}
-input[type=color]{
-  height:45px;
-  padding:4px;
-}
-input[type=range]{
-  padding:0;
-  accent-color:#ed3542;
-}
-button{
-  border:0;
-  background:#e52b36;
-  font-weight:bold;
-  margin-top:10px;
-  cursor:pointer;
-}
-button.secondary{
-  background:#252d3b;
-}
-button:active{opacity:.8}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-.preview{
-  width:100%;
-  min-height:150px;
-  background:#080a0e;
-  border:1px dashed #424b5b;
-  border-radius:10px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:hidden;
-}
-canvas{
-  display:block;
-  max-width:100%;
-  height:auto;
-}
-.small{
-  color:#929baa;
-  font-size:11px;
-  line-height:1.7;
-}
-#photoList{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:7px;
-  margin-top:10px;
-}
-.thumb{
-  width:100%;
-  aspect-ratio:1;
-  object-fit:cover;
-  border-radius:7px;
-  border:1px solid #444;
-}
-.hidden{display:none}
+body{margin:0;background:#090b10;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;background:#111722;border-bottom:2px solid #e52b36}
+header h1{margin:0;font-size:23px;letter-spacing:1px}
+header p{color:#9ba5b5;font-size:12px;margin:7px 0 0}
+main{max-width:700px;margin:auto;padding:13px}
+.panel{background:#141b26;border:1px solid #293343;border-radius:13px;padding:15px;margin-bottom:13px}
+h3{font-size:15px;color:#ff4652;margin:0 0 13px}
+label{display:block;font-size:13px;color:#d8deea;margin:12px 0 7px}
+input,select,button{width:100%;padding:11px;border:1px solid #354052;border-radius:8px;background:#0c111a;color:white;font-size:14px}
+input[type=color]{height:43px;padding:3px}
+input[type=range]{padding:0;accent-color:#ed3542}
+button{background:#e52b36;border:0;font-weight:bold;margin-top:9px}
+button.secondary{background:#293344}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview{width:100%;overflow:auto;background:#080a0e;border:1px dashed #485366;border-radius:9px;padding:5px}
+canvas{display:block;width:100%;height:auto}
+.small{font-size:11px;color:#9ba5b5;line-height:1.7}
+#photoList{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;border:1px solid #444}
+#status{font-size:12px;color:#8ee6a0;margin-top:8px}
 </style>
 </head>
-
 <body>
 <header>
-  <h1>IMAGE MERGER PRO</h1>
-  <p>PROFESSIONAL PHOTO EDITOR</p>
+<h1>IMAGE MERGER PRO</h1>
+<p>PROFESSIONAL PHOTO EDITOR</p>
 </header>
-
 <main>
 
 <section class="panel">
-  <h3>اختيار وضع التصميم</h3>
-  <select id="mode">
-    <option value="classic">CLASSIC - أربع صور عمودية</option>
-    <option value="gaming">GAMING - كولاج احترافي</option>
-    <option value="free">FREE - ترتيب حر</option>
-    <option value="player">PLAYER CARD - بطاقة لاعب</option>
-  </select>
-
-  <label>عدد الصور</label>
-  <select id="photoCount">
-    <option value="4">4 صور</option>
-    <option value="7">7 صور</option>
-    <option value="8">8 صور</option>
-  </select>
-
-  <label>اختيار الصور</label>
-  <input id="images" type="file" accept="image/*" multiple>
-
-  <div id="photoList"></div>
-  <p class="small">اختار الصور من جهازك. بعض الأوضاع تحتاج 4 أو 7 أو 8 صور حسب اختيارك.</p>
+<h3>اختيار وضع التصميم</h3>
+<select id="mode">
+<option value="classic">CLASSIC - أربع صور عمودية</option>
+<option value="gaming">GAMING - كولاج احترافي</option>
+<option value="free">FREE - ترتيب حر</option>
+<option value="player">PLAYER CARD - بطاقة لاعب</option>
+</select>
+<label>عدد الصور</label>
+<select id="photoCount">
+<option value="4">4 صور</option>
+<option value="7">7 صور</option>
+<option value="8">8 صور</option>
+</select>
+<label>اختيار الصور</label>
+<input id="images" type="file" accept="image/*" multiple>
+<div id="photoList"></div>
+<p class="small">اختر الصور من جهازك. الحد الأقصى 8 صور.</p>
 </section>
 
 <section class="panel">
-  <h3>إعدادات الإطار والخلفية</h3>
-
-  <label>سُمك الفاصل / الإطار</label>
-  <input id="frameSize" type="range" min="0" max="40" value="8">
-
-  <label>لون الإطار</label>
-  <input id="frameColor" type="color" value="#e52b36">
-
-  <label>لون الخلفية</label>
-  <input id="bgColor" type="color" value="#090b10">
-
-  <label>جودة الصورة</label>
-  <input id="quality" type="range" min="40" max="100" value="95">
+<h3>الإطار والخلفية</h3>
+<label>سُمك الإطار والفواصل</label>
+<input id="frameSize" type="range" min="0" max="40" value="8">
+<label>لون الإطار</label>
+<input id="frameColor" type="color" value="#e52b36">
+<label>لون الخلفية</label>
+<input id="bgColor" type="color" value="#090b10">
+<label>جودة الصورة</label>
+<input id="quality" type="range" min="40" max="100" value="95">
 </section>
 
 <section class="panel">
-  <h3>مقاس التصدير</h3>
-  <select id="exportSize">
-    <option value="1080x1920">TikTok / Story - 1080×1920</option>
-    <option value="1080x1080">Instagram Square - 1080×1080</option>
-    <option value="1920x1080">Landscape - 1920×1080</option>
-    <option value="2160x3840">4K Portrait - 2160×3840</option>
-  </select>
+<h3>مقاس التصدير</h3>
+<select id="exportSize">
+<option value="1080,1920">TikTok / Story - 1080×1920</option>
+<option value="1080,1080">Instagram - 1080×1080</option>
+<option value="1920,1080">Landscape - 1920×1080</option>
+<option value="2160,3840">4K Portrait - 2160×3840</option>
+</select>
 </section>
 
 <section class="panel">
-  <h3>معاينة التصميم</h3>
-  <div class="preview">
-    <canvas id="canvas" width="1080" height="1920"></canvas>
-  </div>
-  <p class="small">المعاينة بتظهر بعد اختيار الصور.</p>
+<h3>بطاقة اللاعب</h3>
+<label>اسم اللاعب</label>
+<input id="playerName" placeholder="PLAYER NAME">
+<label>اسم الفريق</label>
+<input id="teamName" placeholder="TEAM NAME">
+<label>الإنجازات</label>
+<input id="achievements" placeholder="ACHIEVEMENTS">
+<label>Player ID</label>
+<input id="playerId" placeholder="PLAYER ID">
 </section>
+
+<section class="panel">
+<h3>الشعار والعلامة المائية</h3>
+<label>اختيار الشعار</label>
+<input id="logoInput" type="file" accept="image/*">
+<label>حجم الشعار</label>
+<input id="logoSize" type="range" min="5" max="40" value="18">
+<label>مكان الشعار</label>
+<select id="logoPosition">
+<option value="tr">أعلى اليمين</option>
+<option value="tl">أعلى اليسار</option>
+<option value="br">أسفل اليمين</option>
+<option value="bl">أسفل اليسار</option>
+</select>
+</section>
+
+<section class="panel">
+<h3>أدوات تعديل الصورة</h3>
+<label>الصورة المحددة</label>
+<select id="selectedPhoto"><option value="0">الصورة الأولى</option></select>
+<label>التكبير</label>
+<input id="zoom" type="range" min="50" max="200" value="100">
+<label>التدوير</label>
+<button class="secondary" id="rotateBtn">تدوير 90 درجة</button>
+<p class="small">في الوضع الحر يمكنك سحب الصور داخل المعاينة لتحريكها. اسحب مقبض الزاوية لتغيير حجم الصورة.</p>
+<div class="grid">
+<button class="secondary" id="undoBtn">تراجع</button>
+<button class="secondary" id="redoBtn">إعادة</button>
+<button class="secondary" id="frontBtn">إلى الأمام</button>
+<button class="secondary" id="backBtn">إلى الخلف</button>
+</div>
+<button class="secondary" id="deleteBtn">حذف الصورة المحددة</button>
+</section>
+
+<section class="panel">
+<h3>معاينة التصميم</h3>
+<div class="preview">
+<canvas id="canvas" width="1080" height="1920"></canvas>
+</div>
+<div id="status">اختر الصور لبدء التصميم.</div>
+</section>
+
+<section class="panel">
+<h3>حفظ التصميم</h3>
+<div class="grid">
+<button id="saveJpg">حفظ JPG</button>
+<button id="savePng">حفظ PNG</button>
+</div>
+<p class="small">اختر صيغة الحفظ المناسبة. في تطبيق أندرويد سيستخدم زر الحفظ جسر AndroidSaver إن كان متاحاً.</p>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('canvas');
+const ctx=canvas.getContext('2d');
+
+let photos=[];
+let logo=null;
+let selected=0;
+let history=[];
+let historyIndex=-1;
+let drag=null;
+
+function status(t){$('status').textContent=t}
+
+function snapshot(){
+ const state=photos.map(p=>({...p}));
+ history=history.slice(0,historyIndex+1);
+ history.push(state);
+ if(history.length>30)history.shift();
+ historyIndex=history.length-1;
+}
+
+function restore(state){
+ photos=state.map(p=>({...p}));
+ selected=Math.min(selected,Math.max(0,photos.length-1));
+ updateSelector();
+ render();
+}
+
+function undo(){
+ if(historyIndex>0){historyIndex--;restore(history[historyIndex])}
+}
+function redo(){
+ if(historyIndex<history.length-1){historyIndex++;restore(history[historyIndex])}
+}
+
+function loadImage(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>resolve(img);
+  img.onerror=reject;
+  img.src=url;
+ });
+}
+
+$('images').addEventListener('change',async e=>{
+ const files=Array.from(e.target.files||[]).slice(0,8);
+ photos=[];
+ for(const file of files){
+  try{
+   const img=await loadImage(file);
+   photos.push({
+    img,x:0,y:0,w:0,h:0,rotation:0,scale:1,
+    name:file.name
+   });
+  }catch(err){}
+ }
+ selected=0;
+ updateSelector();
+ layoutPhotos();
+ snapshot();
+ render();
+ status(photos.length+' صورة جاهزة.');
+});
+
+$('logoInput').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ logo=await loadImage(file);
+ render();
+});
+
+function updateSelector(){
+ const sel=$('selectedPhoto');
+ sel.innerHTML='';
+ photos.forEach((p,i)=>{
+  const o=document.createElement('option');
+  o.value=i;o.textContent='الصورة '+(i+1);
+  sel.appendChild(o);
+ });
+ selected=Math.min(selected,Math.max(0,photos.length-1));
+ sel.value=selected;
+}
+
+$('selectedPhoto').addEventListener('change',e=>{
+ selected=Number(e.target.value);
+ const p=photos[selected];
+ if(p)$('zoom').value=Math.round(p.scale*100);
+ render();
+});
+
+function dimensions(){
+ const [w,h]=$('exportSize').value.split(',').map(Number);
+ return {w,h};
+}
+
+function layoutPhotos(){
+ const mode=$('mode').value;
+ const n=photos.length;
+ const {w,h}=dimensions();
+ const gap=Number($('frameSize').value);
+ photos.forEach((p,i)=>{
+  let x=0,y=0,pw=w,ph=h;
+  if(mode==='classic'){
+   pw=w;ph=(h-gap*(n-1))/n;
+   x=0;y=i*(ph+gap);
+  }else if(mode==='gaming'||mode==='player'){
+   const cols=n<=4?2:2;
+   const rows=Math.ceil(n/cols);
+   pw=(w-gap*(cols+1))/cols;
+   ph=(h-gap*(rows+1))/rows;
+   x=gap+(i%cols)*(pw+gap);
+   y=gap+Math.floor(i/cols)*(ph+gap);
+   if(mode==='player'&&i===0){
+    pw=w-gap*2;ph=h*.48;x=gap;y=gap;
+   }else if(mode==='player'){
+    const rest=photos.length-1;
+    const rw=(w-gap*(Math.min(3,rest)+1))/Math.min(3,rest);
+    const idx=i-1;
+    pw=rw;ph=h*.18;
+    x=gap+(idx%3)*(rw+gap);
+    y=h*.52+Math.floor(idx/3)*(ph+gap);
+   }
+  }else{
+   const cols=2,rows=Math.ceil(n/cols);
+   pw=(w-gap*(cols+1))/cols;
+   ph=(h-gap*(rows+1))/rows;
+   x=gap+(i%cols)*(pw+gap);
+   y=gap+Math.floor(i/cols)*(ph+gap);
+  }
+  p.x=x;p.y=y;p.w=pw;p.h=ph;
+ });
+}
+
+function drawPhoto(p){
+ const iw=p.img.width,ih=p.img.height;
+ const fit=Math.max(p.w/iw,p.h/ih)*p.scale;
+ const dw=iw*fit,dh=ih*fit;
+ ctx.save();
+ ctx.beginPath();
+ ctx.rect(p.x,p.y,p.w,p.h);
+ ctx.clip();
+ ctx.translate(p.x+p.w/2,p.y+p.h/2);
+ ctx.rotate(p.rotation*Math.PI/180);
+ ctx.drawImage(p.img,-dw/2,-dh/2,dw,dh);
+ ctx.restore();
+
+ const border=Number($('frameSize').value);
+ if(border>0){
+  ctx.strokeStyle=$('frameColor').value;
+  ctx.lineWidth=border;
+  ctx.strokeRect(p.x+border/2,p.y+border/2,p.w-border,p.h-border);
+ }
+}
+
+function drawLogo(w,h){
+ if(!logo)return;
+ const size=Number($('logoSize').value)/100*w;
+ const ratio=logo.width/logo.height;
+ const lw=size,lh=size/ratio;
+ const pos=$('logoPosition').value;
+ const pad=25;
+ let x=pad,y=pad;
+ if(pos.includes('r'))x=w-lw-pad;
+ if(pos.includes('b'))y=h-lh-pad;
+ ctx.drawImage(logo,x,y,lw,lh);
+}
+
+function render(){
+ const {w,h}=dimensions();
+ if(canvas.width!==w)canvas.width=w;
+ if(canvas.height!==h)canvas.height=h;
+ ctx.fillStyle=$('bgColor').value;
+ ctx.fillRect(0,0,w,h);
+
+ if(!photos.length){
+  ctx.fillStyle='#ffffff';
+  ctx.textAlign='center';
+  ctx.font='bold 48px Arial';
+  ctx.fillText('IMAGE MERGER PRO',w/2,h/2);
+  return;
+ }
+
+ layoutPhotos();
+ photos.forEach(drawPhoto);
+
+ if($('mode').value==='player'){
+  const name=$('playerName').value||'PLAYER NAME';
+  const team=$('teamName').value||'TEAM NAME';
+  const ach=$('achievements').value||'ACHIEVEMENTS';
+  const id=$('playerId').value||'PLAYER ID';
+  ctx.fillStyle='rgba(0,0,0,.75)';
+  ctx.fillRect(0,h*.42,w,h*.12);
+  ctx.fillStyle='#fff';
+  ctx.textAlign='center';
+  ctx.font='bold 48px Arial';
+  ctx.fillText(name,w/2,h*.47);
+  ctx.font='bold 26px Arial';
+  ctx.fillStyle=$('frameColor').value;
+  ctx.fillText(team,w/2,h*.505);
+  ctx.fillStyle='#fff';
+  ctx.font='22px Arial';
+  ctx.fillText(ach+'  |  '+id,w/2,h*.535);
+ }
+
+ drawLogo(w,h);
+
+ if($('mode').value==='free'&&photos[selected]){
+  const p=photos[selected];
+  ctx.strokeStyle='#ff4652';
+  ctx.lineWidth=5;
+  ctx.strokeRect(p.x,p.y,p.w,p.h);
+  ctx.fillStyle='#ff4652';
+  ctx.fillRect(p.x+p.w-18,p.y+p.h-18,25,25);
+ }
+}
+
+function redraw(){
+ layoutPhotos();
+ render();
+}
+
+[
+'mode','photoCount','frameSize','frameColor','bgColor','exportSize',
+'playerName','teamName','achievements','playerId','logoSize','logoPosition'
+].forEach(id=>{
+ $(id).addEventListener('input',()=>{
+  if(id==='mode'||id==='exportSize'||id==='frameSize')layoutPhotos();
+  render();
+ });
+});
+
+$('zoom').addEventListener('input',()=>{
+ const p=photos[selected];if(!p)return;
+ p.scale=Number($('zoom').value)/100;
+ render();
+});
+
+$('rotateBtn').onclick=()=>{
+ const p=photos[selected];if(!p)return;
+ p.rotation=(p.rotation+90)%360;
+ snapshot();render();
+};
+$('undoBtn').onclick=undo;
+$('redoBtn').onclick=redo;
+
+$('deleteBtn').onclick=()=>{
+ if(!photos.length)return;
+ photos.splice(selected,1);
+ selected=Math.max(0,selected-1);
+ updateSelector();snapshot();render();
+};
+
+$('frontBtn').onclick=()=>{
+ if(!photos.length)return;
+ const p=photos.splice(selected,1)[0];
+ photos.push(p);selected=photos.length-1;
+ updateSelector();snapshot();render();
+};
+$('backBtn').onclick=()=>{
+ if(!photos.length)return;
+ const p=photos.splice(selected,1)[0];
+ photos.unshift(p);selected=0;
+ updateSelector();snapshot();render();
+};
+
+function point(e){
+ const r=canvas.getBoundingClientRect();
+ return {
+  x:(e.clientX-r.left)*canvas.width/r.width,
+  y:(e.clientY-r.top)*canvas.height/r.height
+ };
+}
+
+canvas.addEventListener('pointerdown',e=>{
+ if($('mode').value!=='free')return;
+ const pos=point(e);
+ for(let i=photos.length-1;i>=0;i--){
+  const p=photos[i];
+  if(pos.x>=p.x&&pos.x<=p.x+p.w&&pos.y>=p.y&&pos.y<=p.y+p.h){
+   selected=i;$('selectedPhoto').value=i;
+   drag={x:pos.x,y:pos.y,photo:p,resize:
+    pos.x>p.x+p.w-35&&pos.y>p.y+p.h-35};
+   canvas.setPointerCapture(e.pointerId);
+   render();break;
+  }
+ }
+});
+
+canvas.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const pos=point(e);
+ const dx=pos.x-drag.x,dy=pos.y-drag.y;
+ if(drag.resize){
+  drag.photo.w=Math.max(50,drag.photo.w+dx);
+  drag.photo.h=Math.max(50,drag.photo.h+dy);
+ }else{
+  drag.photo.x+=dx;drag.photo.y+=dy;
+ }
+ drag.x=pos.x;drag.y=pos.y;
+ render();
+});
+canvas.addEventListener('pointerup',()=>{
+ if(drag){drag=null;snapshot()}
+});
+canvas.addEventListener('pointercancel',()=>{drag=null});
+
+function saveImage(type){
+ if(!photos.length){status('اختر الصور أولاً.');return}
+ render();
+ const quality=Number($('quality').value)/100;
+ const mime=type==='jpg'?'image/jpeg':'image/png';
+ const data=canvas.toDataURL(mime,quality);
+ const base64=data.split(',')[1];
+
+ if(window.AndroidSaver&&typeof window.AndroidSaver.saveImage==='function'){
+  try{
+   window.AndroidSaver.saveImage(base64);
+   status('تم إرسال الصورة للحفظ.');
+   return;
+  }catch(e){}
+ }
+
+ const a=document.createElement('a');
+ a.href=data;
+ a.download='IMAGE-MERGER-PRO.'+(type==='jpg'?'jpg':'png');
+ document.body.appendChild(a);
+ a.click();a.remove();
+ status('تم تجهيز الصورة للتنزيل.');
+}
+
+$('saveJpg').onclick=()=>saveImage('jpg');
+$('savePng').onclick=()=>saveImage('png');
+
+render();
+</script>
+</body>
+</html>
